@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاضلة الفرز للسنة التحضيرية 2025-2026م</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    </head>
+<body id="body">
+    <div class="header-container">
+        <header class="official-header">
+            <h1>وزارة التعليم العالي و البحث العلمي</h1>
+            <h2>مفاضلة الفرز للعام 2025-2026م</h2>
+            <div id="page-title" class="page-title"></div>
+            <button id="menu-toggle" class="menu-toggle" title="قائمة الصفحات"><i class="fas fa-bars"></i></button>
+            <button id="theme-toggle" class="theme-toggle" title="تبديل الوضع الليلي/النهاري"><i class="fas fa-moon"></i></button>
+        </header>
+        <nav id="sidebar-menu" class="sidebar-menu">
+            <a href="#" onclick="showPage('welcome-page')"><i class="fas fa-home"></i> الترحيب</a>
+            <a href="#" onclick="showPage('get-code-page')"><i class="fas fa-key"></i> رمز التقدم</a>
+            <a href="#" onclick="showPage('student-info-page')"><i class="fas fa-user-check"></i> معلومات الطالب</a>
+            <a href="#" onclick="showPage('payment-page')"><i class="fas fa-credit-card"></i> رسوم المفاضلات</a>
+            <a href="#" onclick="showPage('wishes-entry-page')"><i class="fas fa-list-ol"></i> إدخال الرغبات</a>
+            <a href="#" onclick="showPage('card-page')"><i class="fas fa-id-card"></i> بطاقة المفاضلة</a>
+            <a href="#" onclick="showPage('results-page')"><i class="fas fa-poll-h"></i> نتائج المفاضلات</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <div id="message-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="hideMessage()">&times;</span>
+                <p id="modal-message"></p>
+            </div>
+        </div>
+
+        <section id="welcome-page" class="page active" data-title="صفحة الترحيب">
+            <h3 class="welcome-heading animated-entry">أهلاً بك في موقع مفاضلة الفرز للسنة التحضيرية 2025-2026 <i class="fas fa-graduation-cap gold-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <p class="official-text">
+                    عزيزي الطالب، يمكنك من خلال هذا الموقع التقدّم لمفاضلة الفرز، مراجعة بياناتك، مشاهدة نتائج المواد والمعدلات، ودفع رسوم المفاضلة، وإدخال رغباتك بطريقة **سهلة وآمنة**.
+                </p>
+                <div class="auth-section">
+                    <div class="form-group">
+                        <label for="login-email"><i class="fas fa-envelope icon-prep"></i> البريد الإلكتروني:</label>
+                        <input type="email" id="login-email" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><i class="fas fa-lock icon-prep"></i> كلمة السر:</label>
+                        <input type="password" id="login-password" placeholder="أدخل كلمة السر">
+                    </div>
+                    <button class="btn btn-primary" onclick="handleLogin()"><i class="fas fa-sign-in-alt icon-prep"></i> تسجيل الدخول</button>
+                    <button class="btn btn-secondary" onclick="showPage('create-account-page')"><i class="fas fa-user-plus icon-prep"></i> إنشاء حساب جديد</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="create-account-page" class="page" data-title="إنشاء حساب جديد">
+            <h3 class="animated-entry">إنشاء حساب جديد <i class="fas fa-user-plus green-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <div id="create-form">
+                    <div class="form-group">
+                        <label for="new-email"><i class="fas fa-envelope icon-prep"></i> أدخل البريد الإلكتروني:</label>
+                        <input type="email" id="new-email">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password"><i class="fas fa-lock icon-prep"></i> أدخل كلمة السر:</label>
+                        <input type="password" id="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password"><i class="fas fa-redo-alt icon-prep"></i> أكد كلمة السر:</label>
+                        <input type="password" id="confirm-password">
+                    </div>
+                    <button class="btn btn-primary" onclick="createAccount()"><i class="fas fa-user-plus icon-prep"></i> إنشاء حساب</button>
+                </div>
+                <div id="verification-form" style="display:none;">
+                    <p class="official-text-highlight">
+                        <i class="fas fa-paper-plane orange-icon"></i>
+                        تم إرسال رمز التوثيق إلى بريدك الإلكتروني.
+                        (رمز الدخول إلى موقع مفاضلة الفرز هو: <span id="temp-verification-code" class="highlight-text"></span>)
+                    </p>
+                    <div class="form-group">
+                        <label for="verification-code"><i class="fas fa-shield-alt icon-prep"></i> رمز التوثيق:</label>
+                        <input type="text" id="verification-code" maxlength="6">
+                    </div>
+                    <button class="btn btn-success" onclick="verifyAccount()"><i class="fas fa-check-circle icon-prep"></i> توثيق وإنشاء حساب</button>
+                </div>
+            </div>
+            <button class="btn btn-nav prev" onclick="showPage('welcome-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+        </section>
+
+        <section id="get-code-page" class="page" data-title="رمز التقدم للمفاضلة">
+            <h3 class="animated-entry">الحصول على رمز التقدم للمفاضلة العامة <i class="fas fa-file-alt deep-blue-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <div class="form-group">
+                    <label for="exam-num-search"><i class="fas fa-search icon-prep"></i> الرقم الامتحاني (أو جزء منه):</label>
+                    <input type="text" id="exam-num-search">
+                </div>
+                <button class="btn btn-primary" onclick="searchStudent()"><i class="fas fa-search icon-prep"></i> بحث</button>
+
+                <div id="student-info-match" style="display:none;">
+                    <hr>
+                    <div class="form-group">
+                        <label for="full-name-match"><i class="fas fa-user icon-prep"></i> الاسم (كما ورد في السجل العام):</label>
+                        <input type="text" id="full-name-match">
+                    </div>
+                    <div class="form-group">
+                        <label for="father-name-match"><i class="fas fa-user-shield icon-prep"></i> اسم الأب:</label>
+                        <input type="text" id="father-name-match">
+                    </div>
+                    <div class="form-group">
+                        <label for="mother-name-match"><i class="fas fa-user-tag icon-prep"></i> اسم الأم:</label>
+                        <input type="text" id="mother-name-match">
+                    </div>
+                    <button class="btn btn-success" onclick="matchStudentInfo()"><i class="fas fa-check-double icon-prep"></i> مطابقة المعلومات</button>
+                </div>
+
+                <div id="student-card" class="student-card-preview" style="display:none;" onclick="showDetailedInfo()">
+                    <i class="fas fa-id-badge official-icon-bg"></i>
+                    <p><strong>الاسم:</strong> <span id="preview-name"></span></p>
+                    <p><strong>الرقم الامتحاني:</strong> <span id="preview-exam-num"></span></p>
+                    <span class="click-to-open">انقر لفتح صفحة البيانات</span>
+                </div>
+
+                <div id="detailed-info-section" style="display:none;">
+                    <hr>
+                    <h4><i class="fas fa-info-circle icon-prep"></i> بطاقة معلومات الطالب</h4>
+                    <div id="student-details-card">
+                        </div>
+
+                    <h4 class="mt-3"><i class="fas fa-address-card icon-prep"></i> إدخال البيانات الشخصية (بدقة كما وردت في البطاقة الشخصية)</h4>
+                    <div id="personal-data-entry">
+                        <div class="form-group custom-card">
+                            <label for="mobile-num"><i class="fas fa-mobile-alt icon-prep"></i> رقم الجوال:</label>
+                            <input type="text" id="mobile-num">
+                        </div>
+                        <div class="form-group custom-card">
+                            <label for="phone-num"><i class="fas fa-phone-alt icon-prep"></i> رقم الهاتف:</label>
+                            <input type="text" id="phone-num">
+                        </div>
+                        <div class="form-group custom-card">
+                            <label for="address"><i class="fas fa-map-marker-alt icon-prep"></i> العنوان:</label>
+                            <input type="text" id="address">
+                        </div>
+                        <div class="form-group custom-card">
+                            <label><i class="fas fa-calendar-alt icon-prep"></i> تاريخ الميلاد:</label>
+                            <div class="birthdate-group">
+                                <select id="day-of-birth" class="dropdown-list"></select>
+                                <select id="month-of-birth" class="dropdown-list"></select>
+                                <select id="year-of-birth" class="dropdown-list"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success mt-3" onclick="generateAdmissionCode()"><i class="fas fa-medal icon-prep"></i> توليد رمز التقدم</button>
+
+                    <div id="admission-code-display" class="code-frame" style="display:none;">
+                        <p class="code-title"><i class="fas fa-award icon-prep"></i> رمز التقدم للمفاضلة</p>
+                        <div class="code-value-container">
+                            <span id="admission-code-value" class="highlight-code"></span>
+                            <button class="btn btn-copy" onclick="copyAdmissionCode()"><i class="fas fa-copy icon-prep"></i> نسخ الرمز</button>
+                        </div>
+                    </div>
+                    <p id="code-note" class="official-note" style="display:none;"><i class="fas fa-exclamation-triangle orange-icon"></i> **ملحوظة:** احتفظ برمز التقدم لأنه يلزمك للمراحل التالية.</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-nav prev" onclick="showPage('welcome-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+                <button class="btn btn-nav next" id="get-code-next-btn" style="display:none;" onclick="showPage('student-info-page')"><i class="fas fa-arrow-left icon-prep"></i> التالي</button>
+            </div>
+        </section>
+
+        <section id="student-info-page" class="page" data-title="معلومات الطالب">
+            <h3 class="animated-entry">معلومات الطالب ونتائج المواد والمعدلات <i class="fas fa-user-graduate green-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <div id="student-info-login" class="auth-section">
+                    <div class="form-group">
+                        <label for="info-login-code"><i class="fas fa-key icon-prep"></i> رقم التقدم للمفاضلة:</label>
+                        <input type="text" id="info-login-code">
+                    </div>
+                    <div class="form-group">
+                        <label for="info-login-exam"><i class="fas fa-sort-numeric-up-alt icon-prep"></i> الرقم الامتحاني:</label>
+                        <input type="text" id="info-login-exam">
+                    </div>
+                    <button class="btn btn-primary" onclick="loginToStudentInfo()"><i class="fas fa-sign-in-alt icon-prep"></i> تسجيل الدخول</button>
+                </div>
+
+                <div id="student-data-display" style="display:none;">
+                    <h4 class="student-name-header"><span id="full-name-display"></span> <small>(<span id="mother-name-info-display"></span>)</small></h4>
+                    <p class="official-note"><i class="fas fa-exclamation-triangle orange-icon"></i> **ملحوظة:** إذا هناك خطأ في البيانات يرجى مراجعة أقرب مركز دعم.</p>
+                    
+                    <hr>
+                    <h4><i class="fas fa-table icon-prep"></i> نتائج المواد</h4>
+                    <div class="table-container">
+                        <table id="grades-table" class="official-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم المادة</th>
+                                    <th>الدرجة (رقماً)</th>
+                                    <th>الدرجة (كتابةً)</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <hr>
+                    <h4><i class="fas fa-percent icon-prep"></i> معدلات الطالب</h4>
+                    <div class="tables-group">
+                        <table class="official-table table-small">
+                            <caption>معدل الشهادة الثانوية العامة</caption>
+                            <thead>
+                                <tr>
+                                    <th>المعدل من 2400</th>
+                                    <th>المعدل المئوي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td id="sec-avg-2400"></td>
+                                    <td id="sec-avg-percent"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <table class="official-table table-small">
+                            <caption>معدلات الفرز</caption>
+                            <thead>
+                                <tr>
+                                    <th>المعدل المئوي (الفصل الأول)</th>
+                                    <th>المعدل المئوي (الفصل الثاني)</th>
+                                    <th>معدل الفرز</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td id="first-term-avg"></td>
+                                    <td id="second-term-avg"></td>
+                                    <td id="sorting-avg"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-nav prev" onclick="showPage('get-code-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+                <button class="btn btn-nav next" id="student-info-next-btn" style="display:none;" onclick="showPage('payment-page')"><i class="fas fa-arrow-left icon-prep"></i> التالي</button>
+            </div>
+        </section>
+
+        <section id="payment-page" class="page" data-title="رسوم المفاضلات">
+            <h3 class="animated-entry">رسوم المفاضلات <i class="fas fa-money-check-alt deep-blue-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <div class="form-group">
+                    <label for="payment-code-input"><i class="fas fa-key icon-prep"></i> رمز التقدم للمفاضلات:</label>
+                    <input type="text" id="payment-code-input">
+                </div>
+                <button class="btn btn-primary" onclick="checkPaymentStatus()"><i class="fas fa-search-dollar icon-prep"></i> استعلام</button>
+
+                <div id="payment-info-display" style="display:none;">
+                    <hr>
+                    <div class="student-info-payment">
+                        <p><strong>الاسم الثلاثي:</strong> <span id="payment-student-name"></span></p>
+                        <p><strong>الرقم الامتحاني:</strong> <span id="payment-exam-num"></span></p>
+                    </div>
+
+                    <p class="official-note payment-fee-note"><i class="fas fa-clipboard-check green-icon"></i> **ملحوظة:** الرسوم للمفاضلة هي <span class="highlight-text">15000 ليرة سورية</span>.</p>
+                    <p class="official-text"><i class="fas fa-university icon-prep"></i> يمكنك الدفع الكترونياً أو في أي بنك.</p>
+
+                    <div class="code-frame payment-code-frame">
+                        <p class="code-title"><i class="fas fa-hashtag icon-prep"></i> رمز الدفع</p>
+                        <span id="payment-code-value" class="highlight-code"></span>
+                    </div>
+
+                    <button class="btn btn-success btn-lg mt-3" onclick="confirmPayment()"><i class="fas fa-check-circle icon-prep"></i> تأكيد العملية وإتمام عمليات الدفع</button>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-nav prev" onclick="showPage('student-info-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+                <button class="btn btn-nav next" id="payment-next-btn" style="display:none;" onclick="showPage('wishes-entry-page')"><i class="fas fa-arrow-left icon-prep"></i> التالي</button>
+            </div>
+        </section>
+
+        <section id="wishes-entry-page" class="page" data-title="إدخال الرغبات">
+            <h3 class="animated-entry">إدخال الرغبات <i class="fas fa-list-ul orange-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <div id="wishes-login" class="auth-section">
+                    <div class="form-group">
+                        <label for="wishes-login-code"><i class="fas fa-key icon-prep"></i> رقم التقدم للمفاضلة:</label>
+                        <input type="text" id="wishes-login-code">
+                    </div>
+                    <button class="btn btn-primary" onclick="loginToWishes()"><i class="fas fa-sign-in-alt icon-prep"></i> تسجيل الدخول</button>
+                </div>
+
+                <div id="wishes-entry-display" style="display:none;">
+                    <h4 class="student-name-header"><span id="wishes-full-name"></span> <small>(<span id="wishes-mother-name"></span>)</small></h4>
+                    
+                    <hr>
+                    <h4 class="animated-entry delay-2">اختيار الرغبات <i class="fas fa-cogs deep-blue-icon"></i></h4>
+                    <div class="form-group custom-wishes-entry">
+                        <label for="wish-select"><i class="fas fa-hand-point-down icon-prep"></i> اختر رغبة (من 5 إلى 25 رغبة):</label>
+                        <select id="wish-select" class="dropdown-list">
+                            <option value="" disabled selected>-- اختر رغبة من القائمة --</option>
+                            </select>
+                        <button class="btn btn-success add-wish-btn" onclick="addWish()"><i class="fas fa-plus-circle icon-prep"></i> إضافة الرغبة</button>
+                    </div>
+
+                    <hr>
+                    <h4 class="animated-entry delay-3">الرغبات المدخلة</h4>
+                    <div class="table-container">
+                        <table id="selected-wishes-table" class="official-table">
+                            <thead>
+                                <tr>
+                                    <th>تسلسل الرغبة</th>
+                                    <th>اسم الرغبة</th>
+                                    <th>المدينة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <button class="btn btn-danger mt-3" onclick="confirmWishesSubmission()"><i class="fas fa-check-double icon-prep"></i> تأكيد الرغبات</button>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-nav prev" onclick="showPage('payment-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+                <button class="btn btn-nav next" id="wishes-next-btn" style="display:none;" onclick="showPage('card-page')"><i class="fas fa-arrow-left icon-prep"></i> التالي</button>
+            </div>
+        </section>
+
+        <section id="card-page" class="page" data-title="بطاقة المفاضلة العامة">
+            <h3 class="animated-entry">بطاقة المفاضلة العامة <i class="fas fa-id-card-alt gold-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <p class="official-text">يمكنك طباعة بطاقة المفاضلة الخاصة بك أو بطاقة شؤون الطلبة (للاستخدام الرسمي).</p>
+                <div class="button-group-card">
+                    <button class="btn btn-primary" onclick="printStudentCard()"><i class="fas fa-print icon-prep"></i> طباعة البطاقة</button>
+                    <button class="btn btn-secondary" onclick="showStaffLogin()"><i class="fas fa-user-lock icon-prep"></i> بطاقة شؤون الطلبة</button>
+                </div>
+            </div>
+            
+            <div id="staff-login-section" class="card official-card mt-3" style="display:none;">
+                <h4><i class="fas fa-user-tie icon-prep"></i> تسجيل دخول موظف الشؤون الطلابية</h4>
+                <div class="form-group">
+                    <label for="staff-serial-num"><i class="fas fa-id-badge icon-prep"></i> الرقم التسلسلي:</label>
+                    <input type="text" id="staff-serial-num">
+                </div>
+                <div class="form-group">
+                    <label for="staff-national-num"><i class="fas fa-passport icon-prep"></i> الرقم الوطني:</label>
+                    <input type="text" id="staff-national-num">
+                </div>
+                <button class="btn btn-success" onclick="loginStaff()"><i class="fas fa-sign-in-alt icon-prep"></i> تسجيل الدخول</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-nav prev" onclick="showPage('wishes-entry-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+                <button class="btn btn-nav next" onclick="showPage('results-page')"><i class="fas fa-arrow-left icon-prep"></i> التالي</button>
+            </div>
+        </section>
+
+        <section id="results-page" class="page" data-title="نتائج المفاضلات العامة">
+            <h3 class="animated-entry">نتائج المفاضلات العامة <i class="fas fa-trophy green-icon"></i></h3>
+            <div class="card official-card animated-entry delay-1">
+                <div id="results-login" class="auth-section">
+                    <div class="form-group">
+                        <label for="results-login-code"><i class="fas fa-key icon-prep"></i> رقم التقدم للمفاضلة:</label>
+                        <input type="text" id="results-login-code">
+                    </div>
+                    <div class="form-group">
+                        <label for="results-login-exam"><i class="fas fa-sort-numeric-up-alt icon-prep"></i> الرقم الامتحاني:</label>
+                        <input type="text" id="results-login-exam">
+                    </div>
+                    <button class="btn btn-primary" onclick="loginToResults()"><i class="fas fa-sign-in-alt icon-prep"></i> تسجيل الدخول</button>
+                </div>
+
+                <div id="results-display-area" style="display:none;">
+                    <div id="result-status-container">
+                        </div>
+                    
+                    <button class="btn btn-info mt-3" id="check-results-btn" onclick="checkFinalResult()" data-click-count="0">
+                        <i class="fas fa-sync-alt icon-prep"></i> تحقق من النتائج
+                    </button>
+                    
+                    <button class="btn btn-success btn-lg mt-3" id="print-final-file-btn" style="display:none;" onclick="printFinalFile()">
+                        <i class="fas fa-file-export icon-prep"></i> طباعة نهائية لملف الطالب
+                    </button>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-nav prev" onclick="showPage('card-page')"><i class="fas fa-arrow-right icon-prep"></i> السابق</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="official-footer">
+        <p>صمم بواسطة wadood <i class="fas fa-code"></i></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
